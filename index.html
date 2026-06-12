@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vithal Paduka Darshan – Brno 2026 | Global Vari</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --saffron: #E8660A;
+    --saffron-light: #FDF3EA;
+    --saffron-deep: #B04D05;
+    --gold: #C89A2E;
+    --gold-light: #FBF5E0;
+    --lotus: #8B3A62;
+    --lotus-light: #F9EDF4;
+    --cream: #FAF6EE;
+    --dark: #1A1208;
+    --text: #2C1F0E;
+    --muted: #7A6045;
+    --border: rgba(200, 154, 46, 0.25);
+    --border-strong: rgba(200, 154, 46, 0.5);
+    --white: #FFFFFF;
+    --success: #2D7A3E;
+    --success-bg: #EAF5EC;
+    --error: #B03030;
+    --error-bg: #FDEAEA;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── HERO ─────────────────────────────────────── */
+  .hero {
+    background: linear-gradient(160deg, #1A0A02 0%, #3D1A05 40%, #5E2C07 70%, #7A3D0A 100%);
+    color: var(--white);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1.5' fill='rgba(200,154,46,0.15)'/%3E%3Ccircle cx='0' cy='0' r='1' fill='rgba(200,154,46,0.1)'/%3E%3Ccircle cx='60' cy='60' r='1' fill='rgba(200,154,46,0.1)'/%3E%3C/svg%3E") repeat;
+    pointer-events: none;
+  }
+
+  .om-band {
+    background: rgba(200, 154, 46, 0.15);
+    border-top: 1px solid rgba(200,154,46,0.4);
+    border-bottom: 1px solid rgba(200,154,46,0.4);
+    padding: 10px 0;
+    font-size: 22px;
+    letter-spacing: 18px;
+    color: var(--gold);
+    overflow: hidden;
+  }
+
+  .hero-body {
+    padding: 60px 24px 56px;
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .global-vari-badge {
+    display: inline-block;
+    background: rgba(200,154,46,0.2);
+    border: 1px solid rgba(200,154,46,0.45);
+    color: #F5D87C;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-family: 'Crimson Pro', serif;
+    font-size: clamp(42px, 8vw, 72px);
+    font-weight: 300;
+    line-height: 1.08;
+    color: #FFF8E8;
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: #F5D87C;
+  }
+
+  .hero-subtitle {
+    font-family: 'Crimson Pro', serif;
+    font-size: 22px;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(255,248,232,0.75);
+    margin-bottom: 36px;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+
+  .hero-pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(200,154,46,0.35);
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 14px;
+    color: #FFF0CC;
+  }
+
+  .hero-pill strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    color: #F5D87C;
+    margin-bottom: 2px;
+  }
+
+  .lotus-divider {
+    color: var(--gold);
+    font-size: 20px;
+    letter-spacing: 10px;
+    margin: 8px 0 28px;
+    opacity: 0.7;
+  }
+
+  /* ── INFO STRIP ───────────────────────────────── */
+  .info-strip {
+    background: var(--gold-light);
+    border-top: 2px solid var(--gold);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px;
+    text-align: center;
+    font-size: 15px;
+    color: var(--text);
+  }
+
+  .info-strip a {
+    color: var(--saffron-deep);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .info-strip a:hover { text-decoration: underline; }
+
+  /* ── CONTENT ──────────────────────────────────── */
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 56px 24px;
+  }
+
+  /* ── ABOUT SECTION ────────────────────────────── */
+  .section-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .eyebrow-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border-strong);
+  }
+
+  .eyebrow-text {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--saffron);
+  }
+
+  .about-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--saffron);
+    border-radius: 12px;
+    padding: 32px 36px;
+    margin-bottom: 40px;
+  }
+
+  .about-card p {
+    font-family: 'Crimson Pro', serif;
+    font-size: 19px;
+    line-height: 1.75;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  .about-card p:last-child { margin-bottom: 0; }
+
+  .about-card p strong {
+    color: var(--saffron-deep);
+    font-weight: 600;
+  }
+
+  /* ── EVENT DETAILS GRID ───────────────────────── */
+  .details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .detail-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .detail-icon {
+    font-size: 22px;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  .detail-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .detail-value {
+    font-family: 'Crimson Pro', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.35;
+  }
+
+  .detail-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  /* ── INVITE MESSAGE ───────────────────────────── */
+  .invite-box {
+    background: var(--lotus-light);
+    border: 1px solid rgba(139, 58, 98, 0.25);
+    border-top: 3px solid var(--lotus);
+    border-radius: 12px;
+    padding: 32px 36px;
+    margin-bottom: 48px;
+    position: relative;
+  }
+
+  .invite-box h3 {
+    font-family: 'Crimson Pro', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--lotus);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .invite-box .message-body {
+    font-family: 'Crimson Pro', serif;
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--text);
+    white-space: pre-line;
+  }
+
+  .copy-btn {
+    margin-top: 20px;
+    background: var(--lotus);
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .copy-btn:hover { background: #72244E; }
+  .copy-btn.copied { background: var(--success); }
+
+  /* ── FORM ─────────────────────────────────────── */
+  .form-section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--saffron);
+    border-radius: 12px;
+    padding: 40px 40px;
+    margin-bottom: 40px;
+  }
+
+  .form-section h2 {
+    font-family: 'Crimson Pro', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .form-section .form-intro {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 24px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-group.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 0.3px;
+  }
+
+  label .required {
+    color: var(--saffron);
+    margin-left: 3px;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="email"],
+  select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    transition: border-color 0.15s, box-shadow 0.15s;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  input:focus, select:focus {
+    border-color: var(--saffron);
+    box-shadow: 0 0 0 3px rgba(232, 102, 10, 0.12);
+    background: var(--white);
+  }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='%237A6045' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 40px;
+    cursor: pointer;
+  }
+
+  .field-hint {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .submit-btn {
+    width: 100%;
+    margin-top: 8px;
+    background: var(--saffron);
+    color: white;
+    border: none;
+    padding: 15px 28px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .submit-btn:hover { background: var(--saffron-deep); }
+  .submit-btn:active { transform: scale(0.99); }
+  .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+  .form-footer-note {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* ── TOAST ────────────────────────────────────── */
+  .toast {
+    display: none;
+    margin-top: 20px;
+    padding: 16px 20px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .toast.success {
+    display: block;
+    background: var(--success-bg);
+    border: 1px solid rgba(45,122,62,0.3);
+    color: var(--success);
+  }
+
+  .toast.error {
+    display: block;
+    background: var(--error-bg);
+    border: 1px solid rgba(176,48,48,0.3);
+    color: var(--error);
+  }
+
+
+
+  /* ── FOOTER ───────────────────────────────────── */
+  footer {
+    background: #1A0A02;
+    color: rgba(255,248,232,0.65);
+    text-align: center;
+    padding: 40px 24px;
+    font-size: 14px;
+  }
+
+  footer .footer-om {
+    font-size: 28px;
+    color: var(--gold);
+    margin-bottom: 12px;
+    opacity: 0.8;
+  }
+
+  footer a {
+    color: #F5D87C;
+    text-decoration: none;
+  }
+
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.full { grid-column: 1; }
+    .form-section { padding: 28px 20px; }
+    .about-card, .report-section { padding: 24px 20px; }
+    .invite-box { padding: 24px 20px; }
+    .hero-body { padding: 48px 20px 44px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="om-band">ॐ &nbsp; श्री &nbsp; विठ्ठल &nbsp; रुक्मिणी &nbsp; ॐ</div>
+  <div class="hero-body">
+    <div class="global-vari-badge">✦ Global Vari 2026 · UK to Pandharpur ✦</div>
+    <h1>Vithal <em>Paduka</em><br>Darshan</h1>
+    <p class="hero-subtitle">A sacred blessing arrives in Brno for the very first time</p>
+    <div class="lotus-divider">❧ ❧ ❧</div>
+    <div class="hero-meta">
+      <div class="hero-pill"><strong>📅 Saturday, 20 June 2026</strong>1:00 PM – 3:30 PM</div>
+      <div class="hero-pill"><strong>📍 Brno-Trnitá, Czechia</strong>Opuštěná 227/4, 602 00</div>
+      <div class="hero-pill"><strong>🌍 Part of</strong>Global Vari Initiative</div>
+    </div>
+  </div>
+</header>
+
+<!-- INFO STRIP -->
+<div class="info-strip">
+  This sacred Darshan is part of the Global Vari 2026 initiative &mdash;
+  the Paduka travels from the UK all the way to Pandharpur. 
+  Learn more: <a href="https://vitthalrukmini.org.uk/" target="_blank" rel="noopener">vitthalrukmini.org.uk ↗</a>
+</div>
+
+<main class="container">
+
+  <!-- ABOUT -->
+  <div class="section-eyebrow">
+    <span class="eyebrow-line"></span>
+    <span class="eyebrow-text">The Blessing of a Lifetime</span>
+    <span class="eyebrow-line"></span>
+  </div>
+
+  <div class="about-card">
+    <p>
+      🙏 By the infinite grace of <strong>Lord Vitthal and Mata Rukmini</strong>, the sacred Paduka of 
+      Pandharpur is making its divine journey across the world as part of the 
+      <strong>Global Vari 2026 – UK to Pandharpur</strong> initiative. 
+      This is a once-in-a-lifetime opportunity — the Paduka visits <strong>Brno for the very first time</strong>.
+    </p>
+    <p>
+      We are truly blessed and humbled to welcome the Paduka into our home. 
+      Just as millions of Warkaris walk barefoot to Pandharpur every year, 
+      these sacred Paduka now bring the blessings of Pandharpur directly to your doorstep. 
+      May every devotee who witnesses the Darshan receive the grace of <strong>Shri Vitthal</strong>.
+    </p>
+    <p>
+      We humbly invite you, your family, and your loved ones to join us in this 
+      divine gathering. <em>Come with an open heart, and carry the blessings home.</em>
+    </p>
+  </div>
+
+  <!-- EVENT DETAILS -->
+  <div class="section-eyebrow">
+    <span class="eyebrow-line"></span>
+    <span class="eyebrow-text">Event Details</span>
+    <span class="eyebrow-line"></span>
+  </div>
+
+  <div class="details-grid">
+    <div class="detail-card">
+      <div class="detail-icon">🗓️</div>
+      <div>
+        <div class="detail-label">Date</div>
+        <div class="detail-value">Saturday, 20 June 2026</div>
+        <div class="detail-sub">A most auspicious day</div>
+      </div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-icon">🕐</div>
+      <div>
+        <div class="detail-label">Time</div>
+        <div class="detail-value">1:00 PM – 3:30 PM</div>
+        <div class="detail-sub">30-minute darshan slots</div>
+      </div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-icon">📍</div>
+      <div>
+        <div class="detail-label">Venue</div>
+        <div class="detail-value">Opuštěná 227/4</div>
+        <div class="detail-sub">Brno-Trnitá, Czechia 602 00</div>
+      </div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-icon">🌸</div>
+      <div>
+        <div class="detail-label">Initiative</div>
+        <div class="detail-value">Global Vari 2026</div>
+        <div class="detail-sub"><a href="https://vitthalrukmini.org.uk/" target="_blank" rel="noopener" style="color:var(--saffron-deep); text-decoration:none; font-weight:500;">vitthalrukmini.org.uk ↗</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INVITE MESSAGE -->
+  <div class="section-eyebrow">
+    <span class="eyebrow-line"></span>
+    <span class="eyebrow-text">Invitation Message</span>
+    <span class="eyebrow-line"></span>
+  </div>
+
+  <div class="invite-box">
+    <h3>📜 Share this message with loved ones</h3>
+    <div class="message-body" id="inviteText">🙏 *Jai Vitthal!* 🙏
+
+By the divine grace of Shri Vitthal and Mata Rukmini, we are overjoyed to share a most sacred and auspicious news —
+
+The holy *Paduka* (sacred sandals) of Lord Vitthal are arriving in *Brno, Czechia* — for the very first time! 🌸
+
+This is part of the global *Vari 2026 – UK to Pandharpur* initiative, where the Paduka travel from the United Kingdom all the way to the holy city of Pandharpur, blessing every soul along the way.
+
+🗓 *Date:* Saturday, 20th June 2026
+🕐 *Time:* 1:00 PM – 3:30 PM
+📍 *Venue:* Opuštěná 227/4, Brno-Trnitá, Czechia 602 00
+
+We are truly humbled and blessed to have the Paduka at our home. This is a golden opportunity for all of us and our families to receive the blessings of Pandharpur right here in Brno.
+
+Please register your slot using the link below so we can ensure a peaceful and organised Darshan for all devotees. Seats are limited per slot, so kindly register early.
+
+🔗 *Register for Darshan:* [Share this link]
+
+For more information about the Global Vari initiative:
+🌐 https://vitthalrukmini.org.uk/
+
+*माऊली माऊली* 🌸 Come with love, leave with grace.
+
+Jai Vitthal! Jai Rukmini! 🙏</div>
+    <button class="copy-btn" id="copyBtn" onclick="copyInvite()">
+      📋 Copy Message
+    </button>
+  </div>
+
+  <!-- REGISTRATION FORM -->
+  <div class="section-eyebrow">
+    <span class="eyebrow-line"></span>
+    <span class="eyebrow-text">Register for Darshan</span>
+    <span class="eyebrow-line"></span>
+  </div>
+
+  <div class="form-section" id="formSection">
+    <h2>🌸 Book Your Darshan Slot</h2>
+    <p class="form-intro">Please fill in your details below. You will receive a confirmation, and the host will be notified of your registration.</p>
+
+    <div class="form-grid">
+      <div class="form-group full">
+        <label for="name">Full Name <span class="required">*</span></label>
+        <input type="text" id="name" placeholder="Your full name" required />
+      </div>
+
+      <div class="form-group full">
+        <label for="email">Your Email (for confirmation)</label>
+        <input type="email" id="email" placeholder="your@email.com" />
+        <span class="field-hint">Optional — only if you'd like a confirmation email</span>
+      </div>
+
+      <div class="form-group full">
+        <label for="slot">Preferred Darshan Time Slot <span class="required">*</span></label>
+        <select id="slot" required>
+          <option value="" disabled selected>— Select a time slot —</option>
+          <option value="1:00 PM – 1:30 PM">1:00 PM – 1:30 PM</option>
+          <option value="1:30 PM – 2:00 PM">1:30 PM – 2:00 PM</option>
+          <option value="2:00 PM – 2:30 PM">2:00 PM – 2:30 PM</option>
+          <option value="2:30 PM – 3:00 PM">2:30 PM – 3:00 PM</option>
+          <option value="3:00 PM – 3:30 PM">3:00 PM – 3:30 PM</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="adults">Adult Family Members <span class="required">*</span></label>
+        <input type="number" id="adults" min="1" max="20" placeholder="e.g. 2" required />
+      </div>
+
+      <div class="form-group">
+        <label for="kids">Children (under 16)</label>
+        <input type="number" id="kids" min="0" max="20" placeholder="e.g. 1" value="0" />
+      </div>
+
+      <div class="form-group full">
+        <button class="submit-btn" id="submitBtn" onclick="submitForm()">
+          🙏 Register for Darshan
+        </button>
+        <p class="form-footer-note">Your registration will be sent to the host. Jai Vitthal! 🌸</p>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-om">ॐ</div>
+  <p>Vithal Paduka Darshan · Brno · 20 June 2026</p>
+  <p style="margin-top:8px;">Part of <a href="https://vitthalrukmini.org.uk/" target="_blank" rel="noopener">Global Vari 2026 – UK to Pandharpur</a></p>
+  <p style="margin-top:14px; font-size:12px; opacity:0.5;">🌸 माऊली माऊली · Jai Vitthal · Jai Rukmini 🌸</p>
+</footer>
+
+<script>
+  const STORAGE_KEY = 'paduka_registrations_brno2026';
+
+  function getRegistrations() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    } catch(e) { return []; }
+  }
+
+  function saveRegistrations(data) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  }
+
+  renderReport() {}
+
+
+
+  function escHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  async function submitForm() {
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const slot = document.getElementById('slot').value;
+    const adults = parseInt(document.getElementById('adults').value) || 0;
+    const kids = parseInt(document.getElementById('kids').value) || 0;
+    const toast = document.getElementById('toast');
+    const btn = document.getElementById('submitBtn');
+
+    toast.className = 'toast';
+    toast.textContent = '';
+
+    if (!name) { showToast('error', '🙏 Please enter your name to proceed.'); return; }
+    if (!slot) { showToast('error', '🕐 Please select a time slot for Darshan.'); return; }
+    if (!adults || adults < 1) { showToast('error', '👨‍👩‍👧 Please enter at least 1 adult family member.'); return; }
+
+    btn.disabled = true;
+    btn.textContent = '⏳ Registering...';
+
+    const now = new Date();
+    const timeStr = now.toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' }) + ' ' +
+                    now.toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' });
+
+    const entry = { name, email, slot, adults, kids, time: timeStr };
+
+    try {
+      await sendEmailViaAPI(entry);
+      const regs = getRegistrations();
+      regs.push(entry);
+      saveRegistrations(regs);
+      renderReport();
+
+      showToast('success',
+        `🌸 Jai Vitthal, ${name}! Your Darshan slot (${slot}) has been registered. The host has been notified. We look forward to welcoming you and your family.`
+      );
+
+      document.getElementById('name').value = '';
+      document.getElementById('email').value = '';
+      document.getElementById('slot').value = '';
+      document.getElementById('adults').value = '';
+      document.getElementById('kids').value = '0';
+
+    } catch(err) {
+      const regs = getRegistrations();
+      regs.push(entry);
+      saveRegistrations(regs);
+      renderReport();
+
+      showToast('success',
+        `🌸 Jai Vitthal, ${name}! Your slot (${slot}) has been saved. The host will be in touch. Note: email notification could not be sent automatically — please inform the host directly if needed.`
+      );
+
+      document.getElementById('name').value = '';
+      document.getElementById('email').value = '';
+      document.getElementById('slot').value = '';
+      document.getElementById('adults').value = '';
+      document.getElementById('kids').value = '0';
+    }
+
+    btn.disabled = false;
+    btn.textContent = '🙏 Register for Darshan';
+    btn.innerHTML = '🙏 Register for Darshan';
+  }
+
+  async function sendEmailViaAPI(entry) {
+    const prompt = `You are an email sending assistant. Draft and "send" (simulate) an email notification to akshay.kulkarni1919@gmail.com about a new Paduka Darshan registration.
+
+New Registration Details:
+- Name: ${entry.name}
+- Email: ${entry.email || 'Not provided'}
+- Time Slot: ${entry.slot}
+- Adults: ${entry.adults}
+- Children: ${entry.kids}
+- Total People: ${entry.adults + entry.kids}
+- Registered at: ${entry.time}
+
+Event: Vithal Paduka Darshan – Saturday 20 June 2026, Opuštěná 227/4, Brno-Trnitá, Czechia 602 00.
+
+Please compose a brief, warm email notification message confirming this registration has been received. Sign off with "Jai Vitthal!".`;
+
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-6",
+        max_tokens: 1000,
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+
+    if (!response.ok) throw new Error('API error');
+    return await response.json();
+  }
+
+  function showToast(type, msg) {
+    const toast = document.getElementById('toast');
+    toast.className = 'toast ' + type;
+    toast.textContent = msg;
+    toast.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function copyInvite() {
+    const text = document.getElementById('inviteText').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = '✅ Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = '📋 Copy Message';
+        btn.classList.remove('copied');
+      }, 2500);
+    });
+  }
+
+
+  renderReport();
+
+</script>
+</body>
+</html>

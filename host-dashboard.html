@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Host Dashboard – Vithal Paduka Darshan</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --saffron: #E8660A;
+    --saffron-light: #FDF3EA;
+    --saffron-deep: #B04D05;
+    --gold: #C89A2E;
+    --gold-light: #FBF5E0;
+    --cream: #FAF6EE;
+    --text: #2C1F0E;
+    --muted: #7A6045;
+    --border: rgba(200, 154, 46, 0.25);
+    --border-strong: rgba(200, 154, 46, 0.5);
+    --white: #FFFFFF;
+    --success: #2D7A3E;
+    --success-bg: #EAF5EC;
+    --error: #B03030;
+    --error-bg: #FDEAEA;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── LOGIN SCREEN ─────────────────────────────── */
+  #loginScreen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, #1A0A02 0%, #3D1A05 50%, #5E2C07 100%);
+    padding: 24px;
+  }
+
+  .login-card {
+    background: rgba(255,248,232,0.06);
+    border: 1px solid rgba(200,154,46,0.35);
+    border-radius: 16px;
+    padding: 48px 44px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+  }
+
+  .login-om {
+    font-size: 36px;
+    color: #C89A2E;
+    margin-bottom: 12px;
+    opacity: 0.85;
+  }
+
+  .login-card h1 {
+    font-family: 'Crimson Pro', serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: #FFF8E8;
+    margin-bottom: 6px;
+  }
+
+  .login-card p {
+    font-size: 13px;
+    color: rgba(255,240,200,0.55);
+    margin-bottom: 36px;
+  }
+
+  .login-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,240,200,0.6);
+    margin-bottom: 8px;
+    text-align: left;
+  }
+
+  .login-input {
+    width: 100%;
+    padding: 13px 16px;
+    background: rgba(255,255,255,0.07);
+    border: 1.5px solid rgba(200,154,46,0.35);
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+    color: #FFF8E8;
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+  }
+
+  .login-input:focus {
+    border-color: #C89A2E;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .login-input::placeholder { letter-spacing: 1px; color: rgba(255,240,200,0.3); }
+
+  .login-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--saffron);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .login-btn:hover { background: var(--saffron-deep); }
+
+  .login-error {
+    margin-top: 16px;
+    font-size: 13px;
+    color: #F5A0A0;
+    display: none;
+  }
+
+  /* ── DASHBOARD ────────────────────────────────── */
+  #dashboard { display: none; }
+
+  .dash-header {
+    background: linear-gradient(135deg, #1A0A02 0%, #3D1A05 100%);
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .dash-title {
+    font-family: 'Crimson Pro', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: #FFF8E8;
+  }
+
+  .dash-title span {
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255,240,200,0.55);
+    display: block;
+    margin-top: 2px;
+  }
+
+  .dash-header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logout-btn {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(200,154,46,0.3);
+    color: rgba(255,240,200,0.7);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: background 0.15s;
+  }
+
+  .logout-btn:hover { background: rgba(255,255,255,0.13); }
+
+  .refresh-btn {
+    background: var(--saffron);
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: background 0.15s;
+  }
+
+  .refresh-btn:hover { background: var(--saffron-deep); }
+
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+  }
+
+  /* ── STATS ────────────────────────────────────── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+
+  .stat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    text-align: center;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .stat-value {
+    font-family: 'Crimson Pro', serif;
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--saffron);
+    line-height: 1;
+  }
+
+  /* ── SLOT BREAKDOWN ───────────────────────────── */
+  .slot-breakdown {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 28px;
+  }
+
+  .slot-breakdown h3 {
+    font-family: 'Crimson Pro', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 18px;
+  }
+
+  .slot-bars { display: flex; flex-direction: column; gap: 10px; }
+
+  .slot-row {
+    display: grid;
+    grid-template-columns: 160px 1fr 50px;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+  }
+
+  .slot-name {
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .slot-bar-bg {
+    background: var(--cream);
+    border-radius: 4px;
+    height: 10px;
+    overflow: hidden;
+  }
+
+  .slot-bar-fill {
+    height: 100%;
+    background: var(--saffron);
+    border-radius: 4px;
+    transition: width 0.4s ease;
+  }
+
+  .slot-count {
+    font-weight: 600;
+    color: var(--saffron-deep);
+    text-align: right;
+    font-size: 13px;
+  }
+
+  /* ── TABLE ────────────────────────────────────── */
+  .table-section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .table-header {
+    padding: 20px 24px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .table-header h3 {
+    font-family: 'Crimson Pro', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .filter-row {
+    padding: 0 24px 16px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .filter-select {
+    padding: 8px 14px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    outline: none;
+    cursor: pointer;
+  }
+
+  .filter-select:focus { border-color: var(--saffron); }
+
+  .table-wrap { overflow-x: auto; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  th {
+    background: var(--saffron-light);
+    color: var(--saffron-deep);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 2px solid var(--border-strong);
+  }
+
+  td {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: middle;
+  }
+
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--cream); }
+
+  .time-badge {
+    display: inline-block;
+    background: var(--gold-light);
+    border: 1px solid rgba(200,154,46,0.4);
+    color: #7A5A0A;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 56px 24px;
+    color: var(--muted);
+    font-family: 'Crimson Pro', serif;
+    font-size: 18px;
+    font-style: italic;
+  }
+
+  /* ── ACTIONS ──────────────────────────────────── */
+  .actions-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+
+  .action-btn {
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: 1.5px solid var(--border-strong);
+    background: var(--white);
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .action-btn:hover {
+    background: var(--cream);
+    border-color: var(--saffron);
+    color: var(--saffron-deep);
+  }
+
+  .action-btn.danger {
+    border-color: rgba(176,48,48,0.3);
+    color: var(--error);
+  }
+
+  .action-btn.danger:hover { background: var(--error-bg); }
+
+  .last-updated {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  @media (max-width: 600px) {
+    .dash-header { padding: 16px 20px; }
+    .container { padding: 28px 16px 48px; }
+    .slot-row { grid-template-columns: 130px 1fr 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="login-om">ॐ</div>
+    <h1>Host Dashboard</h1>
+    <p>Vithal Paduka Darshan · Brno 2026<br>Restricted access — host only</p>
+    <label class="login-label" for="passInput">Password</label>
+    <input type="password" class="login-input" id="passInput" placeholder="Enter password" onkeydown="if(event.key==='Enter') tryLogin()" />
+    <button class="login-btn" onclick="tryLogin()">🔐 Enter Dashboard</button>
+    <div class="login-error" id="loginError">🙏 Incorrect password. Please try again.</div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+  <div class="dash-header">
+    <div class="dash-title">
+      📊 Host Dashboard
+      <span>Vithal Paduka Darshan · Saturday 20 June 2026 · Brno</span>
+    </div>
+    <div class="dash-header-right">
+      <button class="refresh-btn" onclick="renderAll()">🔄 Refresh</button>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- STATS -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Families Registered</div>
+        <div class="stat-value" id="statFamilies">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Adults</div>
+        <div class="stat-value" id="statAdults">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Children</div>
+        <div class="stat-value" id="statKids">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Devotees</div>
+        <div class="stat-value" id="statTotal">0</div>
+      </div>
+    </div>
+
+    <!-- SLOT BREAKDOWN -->
+    <div class="slot-breakdown">
+      <h3>🕐 Registrations by Time Slot</h3>
+      <div class="slot-bars" id="slotBars">
+        <div style="color:var(--muted); font-style:italic; font-size:14px;">No registrations yet.</div>
+      </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-section">
+      <div class="table-header">
+        <h3>🌸 All Registrations</h3>
+      </div>
+      <div class="filter-row">
+        <select class="filter-select" id="filterSlot" onchange="renderAll()">
+          <option value="">All time slots</option>
+          <option>1:00 PM – 1:30 PM</option>
+          <option>1:30 PM – 2:00 PM</option>
+          <option>2:00 PM – 2:30 PM</option>
+          <option>2:30 PM – 3:00 PM</option>
+          <option>3:00 PM – 3:30 PM</option>
+        </select>
+        <span class="last-updated" id="lastUpdated"></span>
+      </div>
+      <div class="table-wrap" id="tableWrap">
+        <div class="empty-state">🌸 No registrations yet. The Darshan awaits... 🌸</div>
+      </div>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="actions-row">
+      <button class="action-btn" onclick="exportCSV()">⬇️ Export CSV</button>
+      <button class="action-btn" onclick="printReport()">🖨️ Print Report</button>
+      <button class="action-btn danger" onclick="clearAll()">🗑 Clear All Data</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'paduka_registrations_brno2026';
+  const PASSWORD = 'JaiVitthal2026';
+
+  const SLOTS = [
+    '1:00 PM – 1:30 PM',
+    '1:30 PM – 2:00 PM',
+    '2:00 PM – 2:30 PM',
+    '2:30 PM – 3:00 PM',
+    '3:00 PM – 3:30 PM'
+  ];
+
+  function tryLogin() {
+    const val = document.getElementById('passInput').value;
+    const err = document.getElementById('loginError');
+    if (val === PASSWORD) {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('dashboard').style.display = 'block';
+      renderAll();
+    } else {
+      err.style.display = 'block';
+      document.getElementById('passInput').value = '';
+      document.getElementById('passInput').focus();
+      setTimeout(() => { err.style.display = 'none'; }, 3000);
+    }
+  }
+
+  function logout() {
+    document.getElementById('dashboard').style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'flex';
+    document.getElementById('passInput').value = '';
+  }
+
+  function getRegistrations() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+    catch(e) { return []; }
+  }
+
+  function escHtml(str) {
+    return String(str)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function renderAll() {
+    const all = getRegistrations();
+    const filterSlot = document.getElementById('filterSlot').value;
+    const regs = filterSlot ? all.filter(r => r.slot === filterSlot) : all;
+
+    let totalAdults = 0, totalKids = 0;
+    all.forEach(r => { totalAdults += r.adults; totalKids += r.kids; });
+
+    document.getElementById('statFamilies').textContent = all.length;
+    document.getElementById('statAdults').textContent = totalAdults;
+    document.getElementById('statKids').textContent = totalKids;
+    document.getElementById('statTotal').textContent = totalAdults + totalKids;
+
+    renderSlotBars(all);
+    renderTable(regs);
+
+    const now = new Date();
+    document.getElementById('lastUpdated').textContent =
+      'Last refreshed: ' + now.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+  }
+
+  function renderSlotBars(regs) {
+    const container = document.getElementById('slotBars');
+    const slotCounts = {};
+    const slotPeople = {};
+    SLOTS.forEach(s => { slotCounts[s] = 0; slotPeople[s] = 0; });
+    regs.forEach(r => {
+      if (slotCounts[r.slot] !== undefined) {
+        slotCounts[r.slot]++;
+        slotPeople[r.slot] += r.adults + r.kids;
+      }
+    });
+
+    const maxCount = Math.max(1, ...Object.values(slotCounts));
+    container.innerHTML = SLOTS.map(slot => {
+      const count = slotCounts[slot];
+      const people = slotPeople[slot];
+      const pct = Math.round((count / maxCount) * 100);
+      return `<div class="slot-row">
+        <div class="slot-name">${slot}</div>
+        <div class="slot-bar-bg"><div class="slot-bar-fill" style="width:${pct}%"></div></div>
+        <div class="slot-count">${count} <span style="font-size:11px;color:var(--muted);font-weight:400;">(${people}👤)</span></div>
+      </div>`;
+    }).join('');
+  }
+
+  function renderTable(regs) {
+    const wrap = document.getElementById('tableWrap');
+    if (regs.length === 0) {
+      wrap.innerHTML = '<div class="empty-state">🌸 No registrations for this filter. 🌸</div>';
+      return;
+    }
+
+    const rows = regs.map((r, i) => `<tr>
+      <td style="color:var(--muted);font-size:13px">${i + 1}</td>
+      <td style="font-weight:500">${escHtml(r.name)}</td>
+      <td style="color:var(--muted);font-size:13px">${r.email ? escHtml(r.email) : '—'}</td>
+      <td><span class="time-badge">${escHtml(r.slot)}</span></td>
+      <td>${r.adults}</td>
+      <td>${r.kids}</td>
+      <td style="font-weight:600;color:var(--saffron)">${r.adults + r.kids}</td>
+      <td style="color:var(--muted);font-size:12px">${r.time}</td>
+    </tr>`).join('');
+
+    wrap.innerHTML = `<table>
+      <thead><tr>
+        <th>#</th><th>Name</th><th>Email</th><th>Time Slot</th>
+        <th>Adults</th><th>Kids</th><th>Total</th><th>Registered At</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+  }
+
+  function exportCSV() {
+    const regs = getRegistrations();
+    if (!regs.length) { alert('No registrations to export yet.'); return; }
+    let csv = 'Name,Email,Time Slot,Adults,Children,Total,Registered At\n';
+    regs.forEach(r => {
+      csv += `"${r.name}","${r.email||''}","${r.slot}",${r.adults},${r.kids},${r.adults+r.kids},"${r.time}"\n`;
+    });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'}));
+    a.download = 'paduka_darshan_registrations.csv';
+    a.click();
+  }
+
+  function printReport() {
+    window.print();
+  }
+
+  function clearAll() {
+    if (confirm('Delete ALL registration data? This cannot be undone.')) {
+      localStorage.removeItem(STORAGE_KEY);
+      renderAll();
+    }
+  }
+</script>
+</body>
+</html>
